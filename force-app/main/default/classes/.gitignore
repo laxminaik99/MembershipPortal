@@ -1,0 +1,12 @@
+.sfdx/
+.sf/
+node_modules/
+coverage/
+.DS_Store
+.vscode/settings.json
+
+# Logs
+*.log
+
+# Temp
+tmp/

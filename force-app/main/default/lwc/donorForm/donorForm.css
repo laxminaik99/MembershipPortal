@@ -1,0 +1,716 @@
+/* ================================================================
+   DONATION FORM — Tamilnadu Telugu People Society - FINAL
+   ================================================================ */
+
+:host {
+    --input-height: 58px;
+    --input-radius: 12px;
+    --input-border: #d0d5dd;
+    --input-border-focus: #1a3557;
+    --input-border-error: #ba0517;
+    --input-icon-width: 44px;
+}
+
+.main-container {
+    background: #eef0f4;
+    min-height: 100vh;
+    padding: 70px 20px 48px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    width: 100%;
+}
+
+.form-card {
+    width: 100%;
+    max-width: 760px;
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 0 44px 44px;
+    box-shadow: 0 6px 28px rgba(0, 0, 0, 0.09);
+    position: relative;
+    margin-top: 52px;
+    box-sizing: border-box;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.donation-icon-wrapper {
+    width: 90px;
+    height: 90px;
+    background: #f5f7fa;
+    border-radius: 50%;
+    margin: -45px auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.10);
+    position: relative;
+    z-index: 2;
+}
+
+.donation-icon { font-size: 44px; line-height: 1; }
+
+.heading {
+    text-align: center;
+    font-size: 34px;
+    font-weight: 700;
+    color: #1a3557;
+    margin: 0 0 10px;
+    letter-spacing: -0.3px;
+}
+
+.sub-heading {
+    text-align: center;
+    font-size: 14.5px;
+    color: #667085;
+    line-height: 1.7;
+    margin: 0 0 32px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 20px;
+    row-gap: 18px;
+}
+
+.full-width { grid-column: 1 / -1; }
+.col-left { grid-column: 1; }
+.col-right-spacer { grid-column: 2; }
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.field-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #1a3557;
+    line-height: 1.4;
+    display: block;
+}
+
+.required { color: #d92d20; margin-left: 1px; }
+
+/* ── INPUT WRAPPER - This owns the border + icon ── */
+.input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: var(--input-height);
+    background: #ffffff;
+    border: 1px solid var(--input-border);
+    border-radius: var(--input-radius);
+    transition: all 0.15s ease;
+    overflow: hidden;
+}
+
+.input-wrapper:focus-within {
+    border-color: var(--input-border-focus);
+    box-shadow: 0 0 0 1px var(--input-border-focus);
+}
+
+.input-wrapper.has-error {
+    border-color: var(--input-border-error);
+    box-shadow: 0 0 0 1px var(--input-border-error);
+}
+
+.input-wrapper--textarea {
+    height: auto;
+    min-height: 100px;
+    align-items: flex-start;
+    padding: 0.75rem 0;
+}
+
+.field-icon {
+    flex-shrink: 0;
+    width: var(--input-icon-width);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    color: #98a2b3;
+    line-height: 1;
+    pointer-events: none;
+}
+
+.field-icon--top {
+    padding-top: 2px;
+    align-self: flex-start;
+}
+
+.field-icon--hash { font-weight: 700; color: #aab2c0; }
+.field-icon--rupee { font-weight: 600; color: #aab2c0; }
+
+/* ── Kill all LWC borders/padding - wrapper handles it ── */
+.input-wrapper lightning-input,
+.input-wrapper lightning-combobox,
+.input-wrapper lightning-textarea {
+    flex: 1;
+    min-width: 0;
+    --slds-c-input-color-border: transparent;
+    --slds-c-input-color-border-focus: transparent;
+    --slds-c-input-color-background: transparent;
+    --slds-c-input-shadow: none;
+    --slds-c-input-shadow-focus: none;
+    --slds-c-input-text-color: #1a3557;
+    --slds-c-input-color-placeholder: #b0b8c4;
+    --slds-c-input-spacing-inline-start: 0;
+    --slds-c-input-spacing-inline-end: 0.75rem;
+    --slds-c-input-radius-border: 0;
+    
+    --slds-c-textarea-color-border: transparent;
+    --slds-c-textarea-color-border-focus: transparent;
+    --slds-c-textarea-color-background: transparent;
+    --slds-c-textarea-shadow: none;
+    --slds-c-textarea-shadow-focus: none;
+    --slds-c-textarea-text-color: #1a3557;
+    --slds-c-textarea-color-placeholder: #b0b8c4;
+    --slds-c-textarea-spacing-inline-start: 0;
+    --slds-c-textarea-spacing-inline-end: 0.75rem;
+    --slds-c-textarea-radius-border: 0;
+    --slds-c-textarea-spacing-block-start: 0;
+}
+
+.input-wrapper lightning-combobox {
+    --slds-c-input-spacing-inline-end: 2.5rem;
+}
+
+/* ── KILL LWC INTERNAL ERROR UI ── */
+.input-wrapper.slds-form-element__help,
+.input-wrapper.slds-input__icon-group_right,
+.input-wrapper.slds-input__icon,
+.input-wrapper.slds-has-error.slds-input,
+.input-wrapper.slds-has-error.slds-textarea {
+    display: none!important;
+    border: none!important;
+    box-shadow: none!important;
+}
+
+.input-wrapper lightning-input::part(input),
+.input-wrapper lightning-combobox::part(input),
+.input-wrapper lightning-textarea::part(textarea) {
+    border: none!important;
+    box-shadow: none!important;
+}
+
+/* ── Custom error message ── */
+.error-message {
+    color: var(--input-border-error);
+    font-size: 12px;
+    margin-top: 0;
+    line-height: 1.4;
+}
+
+/* ================================================================
+   DONATE BUTTON
+   ================================================================ */
+.button-section {
+    margin-top: 32px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.donate-btn {
+    width: 360px;
+    max-width: 100%;
+    height: 50px;
+    background: #f5a800;
+    border: none;
+    border-radius: 50px;
+    color: #111111;
+    font-weight: 600;
+    font-size: 15px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.donate-btn:hover:not(:disabled) {
+    background: #ffc107;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(245, 168, 0, 0.3);
+}
+
+.donate-btn:active:not(:disabled) {
+    background: #e09600;
+    transform: translateY(0);
+}
+
+.donate-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.note-box {
+    margin: 16px 0 0;
+    text-align: center;
+    color: #98a2b3;
+    font-size: 12.5px;
+    letter-spacing: 0.1px;
+}
+
+.loading-box {
+    display: flex;
+    justify-content: center;
+    padding: 40px 0;
+}
+
+@media screen and (max-width: 620px) {
+   .main-container { padding: 50px 12px 32px; }
+   .form-card { padding: 0 18px 32px; border-radius: 16px; margin-top: 46px; }
+   .heading { font-size: 26px; }
+   .sub-heading { font-size: 13px; }
+   .form-grid { grid-template-columns: 1fr; }
+   .full-width,.col-left { grid-column: 1; }
+   .col-right-spacer { display: none; }
+   .donation-icon-wrapper { width: 76px; height: 76px; margin-top: -38px; }
+   .donation-icon { font-size: 36px; }
+   .donate-btn { width: 100%; }
+}
+
+
+/* Target the internal input inside combobox shadow DOM */
+.input-wrapper lightning-combobox::part(input) {
+    border: 0!important;
+    box-shadow: none!important;
+    background: transparent!important;
+    height: 46px!important;
+    line-height: 46px!important;
+    padding-left: 0!important;
+}
+
+/* Target the combobox container */
+.input-wrapper lightning-combobox::part(combobox) {
+    border: 0!important;
+    box-shadow: none!important;
+}
+
+/* Hide LWC's error icon + message completely */
+.input-wrapper .slds-has-error .slds-form-element__help,
+.input-wrapper .slds-form-element__help,
+.input-wrapper .slds-input__icon-group_right,
+.input-wrapper .slds-input__icon {
+    display: none!important;
+}
+
+/* Make sure dropdown arrow is visible and positioned */
+.input-wrapper lightning-combobox .slds-input__icon-group_right {
+    display: flex!important;
+    right: 12px!important;
+}
+
+/* Kill the blue focus ring inside */
+.input-wrapper lightning-combobox:focus-within::part(input) {
+    outline: none!important;
+    box-shadow: none!important;
+}
+
+/* Make wrapper overflow visible so dropdown shows */
+.input-wrapper:has(lightning-combobox) {
+    overflow: visible;
+}
+
+/* ── KILL LWC VALIDATION UI COMPLETELY ── */
+/* Target the actual shadow parts */
+.input-wrapper lightning-input::part(input) {
+    border: 0!important;
+    box-shadow: none!important;
+    outline: none!important;
+}
+
+.input-wrapper lightning-combobox::part(input) {
+    border: 0!important;
+    box-shadow: none!important;
+    outline: none!important;
+}
+
+.input-wrapper lightning-textarea::part(textarea) {
+    border: 0!important;
+    box-shadow: none!important;
+    outline: none!important;
+}
+
+/* Hide LWC error icon */
+.input-wrapper.slds-input__icon-group_right,
+.input-wrapper.slds-input__icon_right,
+.input-wrapper.slds-form-element__icon {
+    display: none!important;
+}
+
+/* Hide LWC help text */
+.input-wrapper.slds-form-element__help {
+    display: none!important;
+}
+
+/* Prevent LWC from adding slds-has-error class styles */
+.input-wrapper.slds-has-error.slds-input,
+.input-wrapper.slds-has-error.slds-textarea {
+    border: none!important;
+    box-shadow: none!important;
+}
+
+/* Our custom error message */
+.error-message {
+    color: #ba0517;
+    font-size: 12px;
+    margin-top: 4px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+/* ── GLOBAL LWC ERROR UI KILL SWITCH ── */
+
+/* 1. Kill the internal input/combobox/textarea border */
+.input-wrapper lightning-input::part(input),
+.input-wrapper lightning-combobox::part(input),
+.input-wrapper lightning-textarea::part(textarea),
+.input-wrapper lightning-input input,
+.input-wrapper lightning-combobox input {
+    border: 0!important;
+    border-color: transparent!important;
+    box-shadow: none!important;
+    outline: none!important;
+    background: transparent!important;
+}
+
+/* 2. Kill error state borders on internal elements */
+.input-wrapper.slds-has-error input,
+.input-wrapper.slds-has-error.slds-input,
+.input-wrapper.slds-has-error.slds-combobox__input,
+.input-wrapper.slds-has-error.slds-textarea {
+    border: 0!important;
+    box-shadow: none!important;
+}
+
+/* 3. Hide LWC's 🚫 error icon */
+.input-wrapper.slds-input__icon-group,
+.input-wrapper.slds-input__icon-group_right,
+.input-wrapper.slds-input__icon,
+.input-wrapper.slds-input__icon_right,
+.input-wrapper lightning-primitive-icon {
+    display: none!important;
+    visibility: hidden!important;
+    width: 0!important;
+}
+
+/* 4. Hide LWC's "Complete this field" text */
+.input-wrapper.slds-form-element__help,
+.input-wrapper.slds-has-error.slds-form-element__help {
+    display: none!important;
+    height: 0!important;
+    margin: 0!important;
+    padding: 0!important;
+    font-size: 0!important;
+}
+
+/* 5. Only wrapper shows border */
+.input-wrapper {
+    border: 1px solid #d0d5dd;
+    border-radius: 12px;
+}
+
+.input-wrapper.has-error {
+    border: 1px solid #ba0517!important;
+    box-shadow: 0 0 0 1px #ba0517!important;
+}
+/* =========================================================
+   REMOVE INNER LWC INPUT BOX COMPLETELY
+   ========================================================= */
+
+/* Wrapper owns the UI */
+.input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: var(--input-height);
+    background: #fff;
+    border: 1px solid #d0d5dd;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: 0.15s ease;
+}
+
+/* Focus state */
+.input-wrapper:focus-within {
+    border-color: #1a3557;
+    box-shadow: 0 0 0 1px #1a3557;
+}
+
+/* Error state */
+.input-wrapper.has-error {
+    border-color: #ba0517 !important;
+    box-shadow: 0 0 0 1px #ba0517 !important;
+}
+
+/* ---------------------------------------------------------
+   REMOVE ALL INTERNAL INPUT STYLES
+   --------------------------------------------------------- */
+
+.input-wrapper lightning-input,
+.input-wrapper lightning-combobox,
+.input-wrapper lightning-textarea {
+    flex: 1;
+    min-width: 0;
+
+    /* kill SLDS */
+    --slds-c-input-color-border: transparent;
+    --slds-c-input-shadow: none;
+    --slds-c-input-shadow-focus: none;
+    --slds-c-input-color-border-focus: transparent;
+    --slds-c-input-radius-border: 0;
+
+    --slds-c-textarea-color-border: transparent;
+    --slds-c-textarea-shadow: none;
+    --slds-c-textarea-shadow-focus: none;
+    --slds-c-textarea-color-border-focus: transparent;
+    --slds-c-textarea-radius-border: 0;
+}
+
+/* ACTUAL INTERNAL INPUT */
+.input-wrapper input,
+.input-wrapper textarea,
+.input-wrapper .slds-input,
+.input-wrapper .slds-textarea,
+.input-wrapper .slds-combobox__input {
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+}
+
+    .input-wrapper input,
+.input-wrapper textarea,
+.input-wrapper .slds-input,
+.input-wrapper .slds-textarea,
+.input-wrapper .slds-combobox__input {
+
+    padding-left: 0 !important;
+    padding-right: 12px !important;
+
+    font-size: 15px !important;
+    color: #1a3557 !important;
+}
+
+/* Textarea */
+.input-wrapper textarea,
+.input-wrapper .slds-textarea {
+    min-height: 100px !important;
+    padding-top: 12px !important;
+    resize: vertical;
+}
+
+/* Hide ALL SLDS validation UI */
+.input-wrapper .slds-form-element__help,
+.input-wrapper .slds-input__icon,
+.input-wrapper .slds-input__icon-group,
+.input-wrapper lightning-primitive-icon {
+    display: none !important;
+}
+
+/* Placeholder */
+.input-wrapper input::placeholder,
+.input-wrapper textarea::placeholder {
+    color: #b0b8c4 !important;
+}
+
+/* Combobox arrow */
+.input-wrapper .slds-input__icon-group_right {
+    display: flex !important;
+    right: 12px !important;
+}
+
+/* Icon area */
+.field-icon {
+    width: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: #98a2b3;
+}
+/* =========================================================
+   FIX INPUT OVERFLOW OUTSIDE WRAPPER
+   ========================================================= */
+
+.input-wrapper lightning-input,
+.input-wrapper lightning-combobox,
+.input-wrapper lightning-textarea {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    display: block;
+}
+
+/* Internal SLDS input */
+.input-wrapper .slds-input,
+.input-wrapper .slds-combobox__input,
+.input-wrapper input {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+
+    border: none !important;
+    box-shadow: none !important;
+    outline: none !important;
+    background: transparent !important;
+
+    padding-left: 0 !important;
+    padding-right: 12px !important;
+
+    box-sizing: border-box !important;
+}
+
+/* Textarea */
+.input-wrapper .slds-textarea,
+.input-wrapper textarea {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+/* Prevent flex overflow */
+.form-group {
+    min-width: 0;
+}
+
+.input-wrapper {
+    min-width: 0;
+}
+/* =========================================================
+   FINAL LWC INPUT FIX
+   ========================================================= */
+
+/* Wrapper */
+.input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 58px;
+    min-width: 0;
+
+    background: #fff;
+    border: 1px solid #d0d5dd;
+    border-radius: 12px;
+
+    overflow: hidden;
+    transition: 0.15s ease;
+}
+
+/* Focus */
+.input-wrapper:focus-within {
+    border-color: #1a3557;
+    box-shadow: 0 0 0 1px #1a3557;
+}
+
+/* Error */
+.input-wrapper.has-error {
+    border-color: #ba0517 !important;
+    box-shadow: 0 0 0 1px #ba0517 !important;
+}
+
+/* LWC components */
+.input-wrapper lightning-input,
+.input-wrapper lightning-combobox,
+.input-wrapper lightning-textarea {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    display: block;
+
+    --slds-c-input-color-border: transparent;
+    --slds-c-input-color-border-focus: transparent;
+    --slds-c-input-shadow: none;
+    --slds-c-input-shadow-focus: none;
+    --slds-c-input-radius-border: 0;
+
+    --slds-c-textarea-color-border: transparent;
+    --slds-c-textarea-color-border-focus: transparent;
+    --slds-c-textarea-shadow: none;
+    --slds-c-textarea-shadow-focus: none;
+    --slds-c-textarea-radius-border: 0;
+}
+
+/* Internal input */
+.input-wrapper input,
+.input-wrapper textarea,
+.input-wrapper .slds-input,
+.input-wrapper .slds-textarea,
+.input-wrapper .slds-combobox__input {
+
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+
+    height: 56px !important;
+    line-height: 56px !important;
+
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+
+    padding-left: 0 !important;
+    padding-right: 12px !important;
+
+    box-sizing: border-box !important;
+
+    font-size: 15px !important;
+    color: #1a3557 !important;
+}
+
+/* Textarea */
+.input-wrapper textarea,
+.input-wrapper .slds-textarea {
+    min-height: 100px !important;
+    line-height: 1.5 !important;
+    padding-top: 12px !important;
+    resize: vertical;
+}
+
+/* Hide SLDS validation UI */
+.input-wrapper .slds-form-element__help,
+.input-wrapper .slds-input__icon,
+.input-wrapper .slds-input__icon-group,
+.input-wrapper lightning-primitive-icon {
+    display: none !important;
+}
+
+/* Placeholder */
+.input-wrapper input::placeholder,
+.input-wrapper textarea::placeholder {
+    color: #b0b8c4 !important;
+}
+
+/* Icon */
+.field-icon {
+    width: 44px;
+    height: 56px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    color: #98a2b3;
+}
+
+/* Prevent overflow */
+.form-group {
+    min-width: 0;
+}

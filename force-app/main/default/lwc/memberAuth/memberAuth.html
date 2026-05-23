@@ -1,0 +1,309 @@
+<template>
+  <div class="auth-wrapper">
+
+    <!-- ══════════ AUTH CARD ══════════ -->
+    <template if:false={isLoggedIn}>
+      <div class="auth-card">
+
+        <!-- Brand -->
+        <div class="brand">
+          <div class="brand-icon">🌿</div>
+          <h1 class="brand-name">Member Portal</h1>
+          <p class="brand-tagline">Unity · Culture · Community</p>
+        </div>
+
+        <!-- Tab Toggle — hide on forgot / reset / payment -->
+        <template if:false={isForgotMode}>
+          <template if:false={isResetMode}>
+            <template if:false={isPaymentMode}>
+              <div class="tab-bar">
+                <button class={loginTabClass} onclick={showLogin}>Sign In</button>
+                <button class={registerTabClass} onclick={showRegister}>Register</button>
+                <span class="tab-slide" style={tabSlideStyle}></span>
+              </div>
+            </template>
+          </template>
+        </template>
+
+        <!-- Alert -->
+        <template if:true={alertMessage}>
+          <div class={alertClass} role="alert">
+            <button class="alert-close" onclick={handleCloseToast} aria-label="Close">×</button>
+            <span>{alertIcon}</span>
+            <span>{alertMessage}</span>
+          </div>
+        </template>
+
+        <!-- ── LOGIN FORM ── -->
+        <template if:true={isLoginMode}>
+          <div class="form-body">
+            <div class="field-group">
+              <label class="field-label">Email Address</label>
+              <div class="input-wrap">
+                <span class="ico">✉</span>
+                <input type="email" class="field-input" placeholder="you@email.com"
+                       value={loginEmail} onchange={handleLoginEmail} />
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-label">Password</label>
+              <div class="input-wrap">
+                <span class="ico">🔒</span>
+                <input type={pwdType} class="field-input" placeholder="Enter your password"
+                       value={loginPassword} onchange={handleLoginPassword} />
+                <button class="eye-btn" onclick={togglePwd}>
+                  <template if:true={showPwd}>👁</template>
+                  <template if:false={showPwd}>🙈</template>
+                </button>
+              </div>
+            </div>
+            <div class="forgot-link">
+              <button class="link-btn" onclick={showForgot}>Forgot Password?</button>
+            </div>
+            <button class="btn-primary" onclick={handleLogin} disabled={isLoading}>
+              <template if:true={isLoading}><span class="spinner"></span> Signing in…</template>
+              <template if:false={isLoading}>Sign In →</template>
+            </button>
+          </div>
+        </template>
+
+        <!-- ── REGISTER FORM ── -->
+        <template if:true={isRegisterMode}>
+          <div class="form-body">
+            <div class="field-row">
+              <div class="field-group">
+                <label class="field-label">Full Name *</label>
+                <div class="input-wrap">
+                  <span class="ico">👤</span>
+                  <input type="text" class="field-input" placeholder="Your full name"
+                         value={regName} onchange={handleRegName} />
+                </div>
+              </div>
+              <div class="field-group">
+                <label class="field-label">Phone *</label>
+                <div class="input-wrap">
+                  <span class="ico">📞</span>
+                  <input type="tel" class="field-input" placeholder="+91 9876543210"
+                         value={regPhone} onchange={handleRegPhone} />
+                </div>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label">Email Address *</label>
+              <div class="input-wrap">
+                <span class="ico">✉</span>
+                <input type="email" class="field-input" placeholder="you@email.com"
+                       value={regEmail} onchange={handleRegEmail} />
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field-group">
+                <lightning-combobox label="ID Card Type *" placeholder="-- Select --"
+                  value={regIdCardType} options={idCardTypeOptions}
+                  onchange={handleRegIdCardType} class="lwc-combo">
+                </lightning-combobox>
+              </div>
+              <div class="field-group">
+                <label class="field-label">ID Card Number *</label>
+                <div class="input-wrap">
+                  <span class="ico">#</span>
+                  <input type="text" class="field-input" placeholder="XXXX-XXXX-XXXX"
+                         value={regIdCardNumber} onchange={handleRegIdCardNumber} />
+                </div>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label">Address</label>
+              <div class="input-wrap">
+                <span class="ico">📍</span>
+                <input type="text" class="field-input" placeholder="Your address"
+                       value={regAddress} onchange={handleRegAddress} />
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field-group">
+                <label class="field-label">Password *</label>
+                <div class="input-wrap">
+                  <span class="ico">🔒</span>
+                  <input type={pwdType} class="field-input" placeholder="Min 8 characters"
+                         value={regPassword} onchange={handleRegPassword} />
+                </div>
+              </div>
+              <div class="field-group">
+                <label class="field-label">Confirm Password *</label>
+                <div class="input-wrap">
+                  <span class="ico">✓</span>
+                  <input type={pwdType} class="field-input" placeholder="Re-enter password"
+                         value={regConfirm} onchange={handleRegConfirm} />
+                </div>
+              </div>
+            </div>
+
+            <div class="strength-wrap">
+              <div class="strength-bar">
+                <div class="strength-fill" style={strengthStyle}></div>
+              </div>
+              <span class="strength-label">{strengthLabel}</span>
+            </div>
+
+            <button class="btn-primary" onclick={handleRegister} disabled={isLoading}>
+              <template if:true={isLoading}><span class="spinner"></span> Registering…</template>
+              <template if:false={isLoading}>Create Account →</template>
+            </button>
+          </div>
+        </template>
+
+        <!-- ── PAYMENT STEP ── -->
+        <template if:true={isPaymentMode}>
+          <div class="form-body">
+
+            <!-- Payment card header -->
+            <div class="payment-header">
+              <div class="payment-icon">💳</div>
+              <h2 class="payment-title">Complete Your Membership</h2>
+              <p class="payment-subtitle">One-time membership fee to activate your account</p>
+            </div>
+
+            <!-- Amount display -->
+            <div class="payment-amount-card">
+              <span class="amount-label">Membership Fee</span>
+              <span class="amount-value">₹20,000</span>
+            </div>
+
+            <!-- What's included -->
+            <ul class="payment-benefits">
+              <li>✅ Full member access &amp; dashboard</li>
+              <li>✅ Event registration privileges</li>
+              <li>✅ Community &amp; networking benefits</li>
+            </ul>
+
+            <!-- Pay Now / Loading state -->
+            <template if:true={paymentLinkLoading}>
+              <button class="btn-primary" disabled>
+                <span class="spinner"></span> Preparing payment link…
+              </button>
+              <p class="payment-note">This usually takes a few seconds.</p>
+            </template>
+
+            <template if:false={paymentLinkLoading}>
+              <template if:true={paymentLink}>
+                <button class="btn-primary btn-pay" onclick={openPaymentPage}>
+                  🔒 &nbsp;Pay ₹20,000 Securely →
+                </button>
+                <p class="payment-note">You will be redirected to Razorpay's secure payment page.</p>
+              </template>
+
+              <template if:false={paymentLink}>
+                <!-- Link generation timed out -->
+                <p class="payment-error">
+                  ⚠️ Payment link could not be generated automatically.<br/>
+                  Please contact the administrator or try logging in again later.
+                </p>
+                <button class="link-btn" onclick={showLogin}>Back to Sign In</button>
+              </template>
+            </template>
+
+          </div>
+        </template>
+
+        <!-- ── FORGOT PASSWORD FORM ── -->
+        <template if:true={isForgotMode}>
+          <div class="form-body">
+            <p class="form-note">Enter your email to verify your account.</p>
+            <div class="field-group">
+              <label class="field-label">Email Address</label>
+              <div class="input-wrap">
+                <span class="ico">✉</span>
+                <input type="email" class="field-input" placeholder="you@email.com"
+                       value={forgotEmail} onchange={handleForgotEmail} />
+              </div>
+            </div>
+            <button class="btn-primary" onclick={handleForgotPassword} disabled={isLoading}>
+              <template if:true={isLoading}><span class="spinner"></span> Verifying…</template>
+              <template if:false={isLoading}>Verify Email</template>
+            </button>
+            <button class="link-btn" onclick={showLogin}>Back to Sign In</button>
+          </div>
+        </template>
+
+        <!-- ── RESET PASSWORD FORM ── -->
+        <template if:true={isResetMode}>
+          <div class="form-body">
+            <p class="form-note">Enter your new password.</p>
+            <div class="field-group">
+              <label class="field-label">New Password</label>
+              <div class="input-wrap">
+                <span class="ico">🔒</span>
+                <input type={pwdType} class="field-input" placeholder="Min 8 characters"
+                       value={resetNewPassword} onchange={handleResetNewPassword} />
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-label">Confirm Password</label>
+              <div class="input-wrap">
+                <span class="ico">✓</span>
+                <input type={pwdType} class="field-input" placeholder="Re-enter password"
+                       value={resetConfirmPassword} onchange={handleResetConfirmPassword} />
+              </div>
+            </div>
+            <button class="btn-primary" onclick={handleResetPassword} disabled={isLoading}>
+              <template if:true={isLoading}><span class="spinner"></span> Updating…</template>
+              <template if:false={isLoading}>Update Password</template>
+            </button>
+          </div>
+        </template>
+
+      </div>
+    </template>
+
+    <!-- ══════════ DASHBOARD ══════════ -->
+    <template if:true={isLoggedIn}>
+      <div class="dashboard-layout">
+        <div class="member-panel">
+          <div class="auth-card dashboard-card">
+            <div class="avatar-ring">
+              <span class="avatar-initials">{memberInitials}</span>
+            </div>
+            <h2 class="welcome-name">{memberInfo.memberName}</h2>
+            <span class="member-id-badge">ID: {memberInfo.memberId}</span>
+            <p class="member-since">Member since {memberInfo.memberSince}</p>
+
+            <div class="info-grid">
+              <div class="info-tile">
+                <span class="tile-label">Email</span>
+                <span class="tile-value">{memberInfo.memberEmail}</span>
+              </div>
+              <div class="info-tile">
+                <span class="tile-label">Phone</span>
+                <span class="tile-value">{memberInfo.memberPhone}</span>
+              </div>
+              <div class="info-tile">
+                <span class="tile-label">Amount Paid</span>
+                <span class="tile-value">₹{memberInfo.memberAmount}</span>
+              </div>
+              <div class="info-tile tile-full">
+                <span class="tile-label">Address</span>
+                <span class="tile-value">{memberInfo.memberAddress}</span>
+              </div>
+            </div>
+
+            <button class="btn-logout" onclick={handleLogout}>Sign Out</button>
+          </div>
+        </div>
+
+        <div class="events-section">
+          <c-event-detail
+            events={eventList}
+            is-member={isLoggedIn}
+            onregister={handleRegisterFromEvent}>
+          </c-event-detail>
+        </div>
+      </div>
+    </template>
+
+  </div>
+</template>

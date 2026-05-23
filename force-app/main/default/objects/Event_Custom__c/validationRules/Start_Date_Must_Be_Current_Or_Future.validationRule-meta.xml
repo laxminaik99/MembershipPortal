@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Start_Date_Must_Be_Current_Or_Future</fullName>
+    <active>true</active>
+    <errorConditionFormula>DATEVALUE( Event_Date__c ) &lt; TODAY()</errorConditionFormula>
+    <errorDisplayField>Event_Date__c</errorDisplayField>
+    <errorMessage>Start Date must be today or a future date.</errorMessage>
+</ValidationRule>

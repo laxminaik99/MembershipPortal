@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Member__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>Select member from member object once payment is done by the member</description>
+    <inlineHelpText>enter member in member lookup object</inlineHelpText>
+    <label>Member</label>
+    <referenceTo>Member__c</referenceTo>
+    <relationshipLabel>RECEIPTS</relationshipLabel>
+    <relationshipName>RECEIPTS</relationshipName>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

@@ -1,0 +1,147 @@
+<apex:page showHeader="false" sidebar="false">
+
+<html>
+
+<head>
+
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+</head>
+
+<body>
+
+<script>
+
+    // =========================================
+    // PAGE LOADED
+    // =========================================
+    console.log(
+        'Razorpay Page Loaded'
+    );
+
+    // =========================================
+    // GET URL PARAMETERS
+    // =========================================
+    const urlParams =
+        new URLSearchParams(
+            window.location.search
+        );
+
+    const amount =
+        urlParams.get('amount');
+
+    const donorName =
+        urlParams.get('name');
+
+    const email =
+        urlParams.get('email');
+
+    const phone =
+        urlParams.get('phone');
+
+    const donorId =
+        urlParams.get('donorId');
+
+    // =========================================
+    // RAZORPAY OPTIONS
+    // =========================================
+    const options = {
+
+        key:
+            'rzp_test_Spj1zQZRtoIbP7',
+
+        amount:
+            amount * 100,
+
+        currency:
+            'INR',
+
+        name:
+            'NGO Donation',
+
+        description:
+            'Donation Payment',
+
+        prefill: {
+
+            name:
+                donorName,
+
+            email:
+                email,
+
+            contact:
+                phone
+        },
+
+        // =====================================
+        // SUCCESS CALLBACK
+        // =====================================
+        handler: function(response) {
+
+            console.log(
+                'Payment Success',
+                response
+            );
+
+            // =================================
+            // SEND DATA TO LWC
+            // =================================
+            window.opener.postMessage({
+
+                type:
+                    'PAYMENT_SUCCESS',
+
+                paymentId:
+                    response
+                    .razorpay_payment_id,
+
+                donorId:
+                    donorId
+
+            }, '*');
+
+            // Close popup
+            window.close();
+        },
+
+        // =====================================
+        // CLOSE EVENT
+        // =====================================
+        modal: {
+
+            ondismiss: function() {
+
+                console.log(
+                    'Payment Popup Closed'
+                );
+
+                window.close();
+            }
+        },
+
+        // =====================================
+        // THEME
+        // =====================================
+        theme: {
+
+            color:
+                '#3399cc'
+        }
+    };
+
+    // =========================================
+    // OPEN RAZORPAY
+    // =========================================
+    const razorpay =
+        new Razorpay(options);
+
+    razorpay.open();
+
+</script>
+
+</body>
+
+</html>
+
+</apex:page>

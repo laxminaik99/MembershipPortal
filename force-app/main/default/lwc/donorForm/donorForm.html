@@ -1,0 +1,303 @@
+<template>
+    <div class="main-container">
+        <div class="form-card">
+
+            <div class="donation-icon-wrapper">
+                <span class="donation-icon">🧡</span>
+            </div>
+
+            <h1 class="heading">Donations</h1>
+
+            <p class="sub-heading">
+                Your generous contributions support education,<br/>
+                healthcare, and cultural programs.
+            </p>
+
+            <template if:true={accountId}>
+
+                <div class="form-grid">
+
+                    <!-- Full Name -->
+                    <div class="form-group">
+                        <label class="field-label">
+                            Full Name <span class="required">*</span>
+                        </label>
+
+                        <div class={donorNameWrapperClass}>
+                            <span class="field-icon">👤</span>
+
+                            <lightning-input
+                                variant="label-hidden"
+                                placeholder="Enter your full name"
+                                data-field="donorName"
+                                value={donorName}
+                                onchange={handleChange}
+                                onblur={handleBlur}>
+                            </lightning-input>
+                        </div>
+
+                        <template if:true={fieldErrors.donorName}>
+                            <div class="error-message">
+                                {fieldErrorMessages.donorName}
+                            </div>
+                        </template>
+                    </div>
+
+                    <!-- Email -->
+                    <div class="form-group">
+                        <label class="field-label">
+                            Email <span class="required">*</span>
+                        </label>
+
+                        <div class={emailWrapperClass}>
+                            <span class="field-icon">✉</span>
+
+                            <lightning-input
+                                variant="label-hidden"
+                                type="email"
+                                placeholder="Enter your email"
+                                data-field="email"
+                                value={email}
+                                onchange={handleChange}
+                                onblur={handleBlur}>
+                            </lightning-input>
+                        </div>
+
+                        <template if:true={fieldErrors.email}>
+                            <div class="error-message">
+                                {fieldErrorMessages.email}
+                            </div>
+                        </template>
+                    </div>
+
+                    <!-- Phone -->
+                    <div class="form-group">
+                        <label class="field-label">
+                            Phone <span class="required">*</span>
+                        </label>
+
+                        <div class={phoneWrapperClass}>
+                            <span class="field-icon">📞</span>
+
+                            <lightning-input
+                                variant="label-hidden"
+                                type="tel"
+                                placeholder="Enter your phone number"
+                                data-field="phone"
+                                value={phone}
+                                onchange={handleChange}
+                                onblur={handleBlur}>
+                            </lightning-input>
+                        </div>
+
+                        <template if:true={fieldErrors.phone}>
+                            <div class="error-message">
+                                {fieldErrorMessages.phone}
+                            </div>
+                        </template>
+                    </div>
+
+                    <!-- ID Card Type -->
+                    <div class="form-group">
+                        <label class="field-label">
+                            ID Card Type
+                        </label>
+
+                        <div class={idCardTypeWrapperClass}>
+                            <span class="field-icon">🪪</span>
+
+                            <lightning-combobox
+                                variant="label-hidden"
+                                placeholder="Select ID type"
+                                data-field="idCardType"
+                                value={idCardType}
+                                options={idOptions}
+                                onchange={handleChange}
+                                onblur={handleBlur}>
+                            </lightning-combobox>
+                        </div>
+
+                        <template if:true={fieldErrors.idCardType}>
+                            <div class="error-message">
+                                {fieldErrorMessages.idCardType}
+                            </div>
+                        </template>
+                    </div>
+
+                    <!-- ID Card Number -->
+                    <div class="form-group col-left">
+                        <label class="field-label">
+                            ID Card Number
+                        </label>
+
+                        <div class={idCardNumberWrapperClass}>
+                            <span class="field-icon field-icon--hash">#</span>
+
+                            <lightning-input
+                                variant="label-hidden"
+                                placeholder="Enter ID card number"
+                                data-field="idCardNumber"
+                                value={idCardNumber}
+                                onchange={handleChange}
+                                onblur={handleBlur}>
+                            </lightning-input>
+                        </div>
+
+                        <template if:true={fieldErrors.idCardNumber}>
+                            <div class="error-message">
+                                {fieldErrorMessages.idCardNumber}
+                            </div>
+                        </template>
+                    </div>
+
+                    <div class="col-right-spacer"></div>
+
+                    <!-- Address -->
+                    <div class="form-group full-width">
+                        <label class="field-label">
+                            Address
+                        </label>
+
+                        <div class={addressWrapperClass}>
+                            <span class="field-icon field-icon--top">📍</span>
+
+                            <lightning-textarea
+                                variant="label-hidden"
+                                placeholder="Enter your full address"
+                                data-field="address"
+                                value={address}
+                                onchange={handleChange}
+                                onblur={handleBlur}>
+                            </lightning-textarea>
+                        </div>
+
+                        <template if:true={fieldErrors.address}>
+                            <div class="error-message">
+                                {fieldErrorMessages.address}
+                            </div>
+                        </template>
+                    </div>
+
+                    <!-- Donation Amount -->
+                    <div class="form-group">
+                        <label class="field-label">
+                            Donation Amount <span class="required">*</span>
+                        </label>
+
+                        <div class={donationAmountWrapperClass}>
+                            <span class="field-icon field-icon--rupee">₹</span>
+
+                            <lightning-input
+                                variant="label-hidden"
+                                type="number"
+                                placeholder="Enter amount (Minimum ₹500)"
+                                data-field="donationAmount"
+                                value={donationAmount}
+                                onchange={handleChange}
+                                onblur={handleBlur}>
+                            </lightning-input>
+                        </div>
+
+                        <template if:true={fieldErrors.donationAmount}>
+                            <div class="error-message">
+                                {fieldErrorMessages.donationAmount}
+                            </div>
+                        </template>
+                    </div>
+
+                    <!-- Payment Method -->
+                    <div class="form-group">
+                        <label class="field-label">
+                            Payment Method <span class="required">*</span>
+                        </label>
+
+                        <div class={paymentMethodWrapperClass}>
+                            <span class="field-icon">💳</span>
+
+                            <lightning-combobox
+                                variant="label-hidden"
+                                placeholder="Select payment method"
+                                data-field="paymentMethod"
+                                value={paymentMethod}
+                                options={paymentOptions}
+                                onchange={handleChange}
+                                onblur={handleBlur}>
+                            </lightning-combobox>
+                        </div>
+
+                        <template if:true={fieldErrors.paymentMethod}>
+                            <div class="error-message">
+                                {fieldErrorMessages.paymentMethod}
+                            </div>
+                        </template>
+                    </div>
+
+                    <!-- Purpose / Notes -->
+                    <div class="form-group full-width">
+                        <label class="field-label">
+                            Purpose / Notes
+                        </label>
+
+                        <div class={descriptionWrapperClass}>
+                            <span class="field-icon field-icon--top">✏</span>
+
+                            <lightning-textarea
+                                variant="label-hidden"
+                                placeholder="Enter purpose or notes (optional)"
+                                data-field="description"
+                                value={description}
+                                onchange={handleChange}
+                                onblur={handleBlur}>
+                            </lightning-textarea>
+                        </div>
+
+                        <template if:true={fieldErrors.description}>
+                            <div class="error-message">
+                                {fieldErrorMessages.description}
+                            </div>
+                        </template>
+                    </div>
+
+                </div>
+
+                <!-- Donate Button -->
+                <!-- <div class="button-section">
+                    <button
+                        class="donate-btn"
+                        onclick={handleSave}
+                        disabled={isLoading}>
+
+                        💛 Donate Now
+                    </button>
+                </div> -->
+                
+                <div class="button-section">
+    <template if:false={waitingForLink}>
+        <button class="donate-btn" onclick={handleSave} disabled={isLoading}>
+            💛 Donate Now
+        </button>
+    </template>
+    <template if:true={waitingForLink}>
+        <lightning-spinner alternative-text="Creating payment link..." size="small"></lightning-spinner>
+        <p class="note-box">Generating secure payment link...</p>
+    </template>
+</div>
+
+                <p class="note-box">
+                    🔒 Your information is secure and will not be shared.
+                </p>
+
+            </template>
+
+            <template if:false={accountId}>
+                <div class="loading-box">
+                    <lightning-spinner
+                        alternative-text="Loading..."
+                        size="medium">
+                    </lightning-spinner>
+                </div>
+            </template>
+
+        </div>
+    </div>
+</template>

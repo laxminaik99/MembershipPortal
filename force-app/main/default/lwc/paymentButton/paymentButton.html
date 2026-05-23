@@ -1,0 +1,17 @@
+<template>
+    <lightning-card>
+        <div class="slds-m-around_medium">
+            <template if:true={paymentLink}>
+                <lightning-button
+                    variant="brand"
+                    label="Pay Now"
+                    icon-name="utility:money"
+                    onclick={openPaymentPage}>
+                </lightning-button>
+            </template>
+            <template if:false={paymentLink}>
+                <p>No payment link available.</p>
+            </template>
+        </div>
+    </lightning-card>
+</template>

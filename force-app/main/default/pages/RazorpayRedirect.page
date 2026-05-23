@@ -1,0 +1,16 @@
+<apex:page
+    showHeader="false"
+    sidebar="false"
+    cache="false">
+
+<h1>DEBUG CALLBACK</h1>
+
+<script>
+
+console.log(window.location.href);
+
+document.write(window.location.href);
+
+</script>
+
+</apex:page>

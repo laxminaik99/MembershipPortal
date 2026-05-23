@@ -1,0 +1,266 @@
+<template>
+    <div class="pel-wrapper">
+
+        <!-- Page Header -->
+        <div class="pel-header">
+            <div class="pel-header-text">
+                <h1 class="pel-title">Upcoming Events</h1>
+                <p class="pel-subtitle">Support our events by making a donation</p>
+            </div>
+        </div>
+
+        <!-- Loading Spinner -->
+        <template if:true={isLoading}>
+            <div class="pel-loading">
+                <lightning-spinner alternative-text="Loading events..." size="medium"></lightning-spinner>
+                <p class="pel-loading-text">Loading events...</p>
+            </div>
+        </template>
+
+        <!-- Error State -->
+        <template if:true={hasError}>
+            <div class="pel-empty">
+                <lightning-icon icon-name="utility:error" size="medium" class="pel-empty-icon"></lightning-icon>
+                <p class="pel-empty-text">Unable to load events. Please try again later.</p>
+            </div>
+        </template>
+
+        <!-- No Events State -->
+        <template if:true={hasNoEvents}>
+            <div class="pel-empty">
+                <lightning-icon icon-name="utility:event" size="medium" class="pel-empty-icon"></lightning-icon>
+                <p class="pel-empty-text">No upcoming events at the moment. Check back soon!</p>
+            </div>
+        </template>
+
+        <!-- Event Cards Grid -->
+        <template if:true={hasEvents}>
+            <div class="pel-grid">
+                <template for:each={events} for:item="evt">
+                    <div key={evt.Id} class="pel-card">
+
+                        <!-- Card Top: Status Badge + Date -->
+                        <div class="pel-card-top">
+                            <span class={evt.statusBadgeClass}>{evt.Event_Status1__c}</span>
+                            <span class="pel-date">
+                                <lightning-icon icon-name="utility:event" size="xx-small" class="pel-date-icon"></lightning-icon>
+                                {evt.formattedDate}
+                            </span>
+                        </div>
+
+                        <!-- Event Name -->
+                        <h2 class="pel-card-title">{evt.Name}</h2>
+
+                        <!-- Description -->
+                        <p class="pel-card-desc">{evt.Description__c}</p>
+
+                        <!-- Meta Row: Venue + Count -->
+                        <div class="pel-meta">
+                            <span class="pel-meta-item">
+                                <lightning-icon icon-name="utility:location" size="xx-small" class="pel-meta-icon"></lightning-icon>
+                                {evt.Venue__c}
+                            </span>
+                            <span class="pel-meta-item">
+                                <lightning-icon icon-name="utility:people" size="xx-small" class="pel-meta-icon"></lightning-icon>
+                                {evt.Registration_Count__c} registered
+                            </span>
+                        </div>
+
+                        <!-- Divider -->
+                        <div class="pel-card-divider"></div>
+
+                        <!-- Donate Button -->
+                        <div class="pel-card-footer">
+
+    <div class="pel-action-row">
+
+        <!-- Register Button -->
+        <button
+            class="pel-register-btn"
+            data-id={evt.Id}
+            data-name={evt.Name}
+            onclick={handleRegister}>
+            <lightning-icon
+                icon-name="utility:adduser"
+                size="x-small"
+                class="pel-btn-icon">
+            </lightning-icon>
+            Register
+        </button>
+
+        <!-- Donate Button -->
+        <button
+            class="pel-donate-btn"
+            data-id={evt.Id}
+            data-name={evt.Name}
+            onclick={handleDonate}>
+            <lightning-icon
+                icon-name="utility:heart"
+                size="x-small"
+                class="pel-btn-icon">
+            </lightning-icon>
+            Donate
+        </button>
+
+    </div>
+
+    <span class="pel-event-id">#{evt.Event_Id__c}</span>
+
+</div>
+
+                    </div>
+                </template>
+            </div>
+        </template>
+
+        <!-- Donate Modal -->
+        <template if:true={showDonateModal}>
+            <section class="pel-modal-overlay" role="dialog" aria-modal="true">
+                <div class="pel-modal">
+                    <div class="pel-modal-header">
+                        <h2 class="pel-modal-title">Donate to {selectedEventName}</h2>
+                        <button class="pel-modal-close" onclick={closeDonateModal} aria-label="Close">
+                            <lightning-icon icon-name="utility:close" size="x-small"></lightning-icon>
+                        </button>
+                    </div>
+
+                    <div class="pel-modal-body">
+                        <!-- Donor Name -->
+                        <div class="pel-field">
+                            <label class="pel-field-label">Your Name *</label>
+                            <lightning-input
+                                type="text"
+                                placeholder="Enter your full name"
+                                value={donorName}
+                                onchange={handleDonorName}
+                                class="pel-input">
+                            </lightning-input>
+                        </div>
+
+                        <!-- Donor Email -->
+                        <div class="pel-field">
+                            <label class="pel-field-label">Email Address *</label>
+                            <lightning-input
+                                type="email"
+                                placeholder="Enter your email"
+                                value={donorEmail}
+                                onchange={handleDonorEmail}
+                                class="pel-input">
+                            </lightning-input>
+                        </div>
+
+                        <!-- Donor Phone -->
+                        <div class="pel-field">
+                            <label class="pel-field-label">Phone Number</label>
+                            <lightning-input
+                                type="tel"
+                                placeholder="Enter your phone number"
+                                value={donorPhone}
+                                onchange={handleDonorPhone}
+                                class="pel-input">
+                            </lightning-input>
+                        </div>
+
+                        <!-- Donation Amount -->
+                        <div class="pel-field">
+                            <label class="pel-field-label">Donation Amount (₹) *</label>
+                            <div class="pel-amount-row">
+                                <button class="pel-amount-chip" data-amount="100" onclick={selectAmount}>₹100</button>
+                                <button class="pel-amount-chip" data-amount="500" onclick={selectAmount}>₹500</button>
+                                <button class="pel-amount-chip" data-amount="1000" onclick={selectAmount}>₹1,000</button>
+                                <button class="pel-amount-chip" data-amount="5000" onclick={selectAmount}>₹5,000</button>
+                            </div>
+                            <lightning-input
+                                type="number"
+                                placeholder="Or enter custom amount"
+                                value={donationAmount}
+                                onchange={handleAmountChange}
+                                min="1"
+                                class="pel-input">
+                            </lightning-input>
+                        </div>
+
+                        <!-- Payment Method -->
+                        <div class="pel-field">
+                            <label class="pel-field-label">Payment Method</label>
+                            <lightning-combobox
+                                placeholder="Select payment method"
+                                value={paymentMethod}
+                                options={paymentMethodOptions}
+                                onchange={handlePaymentMethod}
+                                class="pel-input">
+                            </lightning-combobox>
+                        </div>
+
+                        <!-- Message -->
+                        <div class="pel-field">
+                            <label class="pel-field-label">Message (optional)</label>
+                            <lightning-textarea
+                                placeholder="Leave a message of support..."
+                                value={donorMessage}
+                                onchange={handleDonorMessage}
+                                max-length="250"
+                                class="pel-input">
+                            </lightning-textarea>
+                        </div>
+                    </div>
+
+                    <div class="pel-modal-footer">
+                        <button class="pel-cancel-btn" onclick={closeDonateModal}>Cancel</button>
+                        <button class="pel-confirm-btn" onclick={confirmDonate}>
+                            <lightning-icon icon-name="utility:heart" size="x-small" class="pel-btn-icon"></lightning-icon>
+                            Confirm Donation
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </template>
+        <!-- Register Flow Modal -->
+<template if:true={showRegisterModal}>
+    <section class="pel-modal-overlay" role="dialog" aria-modal="true">
+
+        <div class="pel-modal pel-flow-modal">
+
+            <div class="pel-modal-header">
+                <h2 class="pel-modal-title">
+                    Register for {selectedEventName}
+                </h2>
+
+                <button
+                    class="pel-modal-close"
+                    onclick={closeRegisterModal}
+                    aria-label="Close">
+
+                    <lightning-icon
+                        icon-name="utility:close"
+                        size="x-small">
+                    </lightning-icon>
+
+                </button>
+            </div>
+
+            <div class="pel-modal-body">
+
+                <lightning-flow
+                    flow-api-name="Event_Registration"
+                    flow-input-variables={selectedFlowInputVariables}
+                    onstatuschange={handleFlowStatusChange}>
+                </lightning-flow>
+
+            </div>
+
+        </div>
+
+    </section>
+</template>
+
+        <!-- Toast -->
+        <template if:true={showToast}>
+            <div class={toastClass}>
+                <lightning-icon icon-name={toastIcon} size="small" class="pel-toast-icon"></lightning-icon>
+                <span>{toastMessage}</span>
+            </div>
+        </template>
+
+    </div>
+</template>

@@ -1,0 +1,104 @@
+<template>
+    <!-- EVENTS SECTION = ONE TILE -->
+    <div class="events-section">
+        
+        <!-- FIXED HEADER INSIDE TILE -->
+        <div class="events-banner">
+            <div class="banner-icon">
+                <lightning-icon icon-name="standard:event" size="medium"></lightning-icon>
+            </div>
+            <div class="banner-text">
+                <p>ACTIVE EVENTS</p>
+                <h1>Community Events</h1>
+            </div>
+        </div>
+
+        <!-- SCROLLABLE BODY -->
+        <div class="events-scroll-area">
+   
+            <div class="events-grid">
+                <template if:true={hasEvents}>
+                    <template for:each={events} for:item="evt">
+                        <div key={evt.Id} class="event-card">
+                            <div class="event-top">
+                                <span class="status-badge">{evt.Event_Status__c}</span>
+                                <h2 class="event-name">{evt.Name}</h2>
+                            </div>
+
+                            <div class="event-content">
+                                <div class="info-row date-row">
+                                    <lightning-icon icon-name="utility:event" size="x-small" class="date-icon"></lightning-icon>
+                                    <div>
+                                        <strong>Date:</strong>
+                                        <lightning-formatted-date-time
+                                            value={evt.Event_Date__c}
+                                            year="numeric" month="short" day="2-digit"
+                                            hour="2-digit" minute="2-digit">
+                                        </lightning-formatted-date-time>
+                                    </div>
+                                </div>
+
+                                <div class="info-row">
+                                    <strong>Venue:</strong>
+                                    <template if:true={evt.Venue__c}>{evt.Venue__c}</template>
+                                    <template if:false={evt.Venue__c}>Not Available</template>
+                                </div>
+
+                                <div class="info-row">
+                                    <strong>Description:</strong>
+                                    <template if:true={evt.Description__c}>{evt.Description__c}</template>
+                                    <template if:false={evt.Description__c}>No description available</template>
+                                </div>
+
+                                <div class="info-row">
+                                    <strong>Capacity:</strong>
+                                    <template if:true={evt.Capacity__c}>{evt.Capacity__c}</template>
+                                    <template if:false={evt.Capacity__c}>Unlimited</template>
+                                </div>
+
+                                <div class="info-row">
+                                    <strong>Registered:</strong> {evt.Registration_Count__c}
+                                </div>
+                            </div>
+
+                            <template if:true={isMember}>
+                                <div class="event-actions">
+                                    <button class="register-btn" data-id={evt.Id} onclick={handleRegister}>Register</button>
+                                    <button class="donate-btn" data-id={evt.Id} onclick={handleDonate}>Donate</button>
+                                </div>
+                            </template>
+                        </div>
+                    </template>
+                </template>
+            </div>
+
+            <template if:true={noEvents}>
+                <div class="empty-state">No active events available.</div>
+            </template>
+        </div>
+    </div>
+    <!-- FLOW MODAL -->
+<template if:true={showFlowModal}>
+        <section role="dialog" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                <header class="slds-modal__header">
+                    <h2>Event Registration</h2>
+                    <lightning-button-icon 
+                        icon-name="utility:close" 
+                        onclick={closeFlowModal}
+                        class="slds-modal__close">
+                    </lightning-button-icon>
+                </header>
+                
+                <div class="slds-modal__content slds-p-around_medium">
+                    <lightning-flow 
+                        flow-api-name="Event_Registration"
+                        flow-input-variables={flowInputVariables}
+                        onstatuschange={handleFlowStatusChange}>
+                    </lightning-flow>
+                </div>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+</template>
